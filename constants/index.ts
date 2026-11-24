@@ -69,10 +69,39 @@ export const projects: IProject[] = [
     },
   },
   {
+    name: 'Quill',
+    image: 'quill.webp',
+    description:
+      'A full-stack booking platform that lets guests search rooms, pay online, and manage their stay without an account. Staff run the hotel from one admin dashboard covering reservations, availability, rates, enquiries and content',
+    type: ProjectType.WEB,
+    status: ProjectStatus.LIVE,
+    stack: {
+      backend: {
+        languages: ['TypeScript'],
+        frameworks: ['NestJS'],
+      },
+      frontend: {
+        languages: ['TypeScript'],
+        tools: ['Tailwind CSS'],
+        frameworks: ['Next.js'],
+      },
+      persistence: {
+        databases: ['PostgreSQL', 'Redis'],
+      },
+      infrastructure: {
+        virtualization: ['Docker'],
+      },
+    },
+    links: {
+      github: 'https://github.com/obiskicancode/quill/',
+      live: 'https://quill.obiski.dev/',
+    },
+  },
+  {
     name: 'Origin',
     image: 'origin.webp',
     description:
-      'An AI-powered student evaluation system utilizing local LLMs and transcription models to automatically verify student defenses.',
+      'An AI-powered student evaluation system utilizing local LLMs and transcription models to automatically verify student defenses',
     type: ProjectType.API,
     status: ProjectStatus.LIVE,
     stack: {
@@ -115,7 +144,8 @@ export const projects: IProject[] = [
       },
     },
     links: {
-      github: 'https://github.com/obiskicancode/Distributed-Notification-System',
+      github:
+        'https://github.com/obiskicancode/Distributed-Notification-System',
       live: '',
     },
   },
@@ -123,7 +153,7 @@ export const projects: IProject[] = [
     name: 'Log Analyser Agent',
     image: 'log-analyser.webp',
     description:
-      'An intelligent AI-powered log analysis system built that analyzes server logs, detects issues, and provides actionable recommendations.',
+      'An intelligent AI-powered log analysis system built that analyzes server logs, detects issues, and provides actionable recommendations',
     type: ProjectType.API,
     status: ProjectStatus.LIVE,
     stack: {
@@ -135,28 +165,6 @@ export const projects: IProject[] = [
     },
     links: {
       github: 'https://github.com/obiskicancode/log-analyzer-agent',
-      live: '',
-    },
-  },
-  {
-    name: 'Paystack Wallet Service',
-    image: 'paystack-wallet.webp',
-    type: ProjectType.API,
-    status: ProjectStatus.LIVE,
-    description:
-      'A RESTful API for managing Paystack wallet transactions and user accounts',
-    stack: {
-      backend: {
-        languages: ['TypeScript'],
-        frameworks: ['NestJS'],
-      },
-      persistence: {
-        databases: ['PostgreSQL'],
-        orm: ['TypeORM'],
-      },
-    },
-    links: {
-      github: 'https://github.com/obiskicancode/Paystack-Wallet-Service',
       live: '',
     },
   },
@@ -190,7 +198,7 @@ export const projects: IProject[] = [
     name: 'Notes',
     image: 'notes.webp',
     description:
-      'A cross-platform notes app to capture, manage, and sync your ideas across all devices.',
+      'A cross-platform notes app to capture, manage, and sync your ideas across all devices',
     type: ProjectType.WEB,
     status: ProjectStatus.LIVE,
     stack: {

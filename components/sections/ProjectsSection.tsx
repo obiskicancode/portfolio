@@ -24,8 +24,10 @@ function getProjectTags(project: (typeof projects)[number]): string[] {
 
   if (stack.backend?.frameworks) tags.push(...stack.backend.frameworks)
   if (stack.backend?.tools) tags.push(...stack.backend.tools)
-  if (stack.infrastructure?.messaging) tags.push(...stack.infrastructure.messaging)
-  if (stack.infrastructure?.virtualization) tags.push(...stack.infrastructure.virtualization)
+  if (stack.infrastructure?.messaging)
+    tags.push(...stack.infrastructure.messaging)
+  if (stack.infrastructure?.virtualization)
+    tags.push(...stack.infrastructure.virtualization)
   if (stack.persistence?.databases) tags.push(...stack.persistence.databases)
   if (stack.persistence?.orm) tags.push(...stack.persistence.orm)
   if (stack.frontend?.frameworks) tags.push(...stack.frontend.frameworks)
@@ -36,21 +38,26 @@ function getProjectTags(project: (typeof projects)[number]): string[] {
 
 const gradients: Record<string, string> = {
   'W-Commerce': 'from-emerald-500/20 via-teal-500/10 to-transparent',
-  'Distributed Notification System': 'from-blue-500/20 via-indigo-500/10 to-transparent',
+  'Distributed Notification System':
+    'from-blue-500/20 via-indigo-500/10 to-transparent',
   'Log Analyser Agent': 'from-amber-500/20 via-orange-500/10 to-transparent',
-  'Paystack Wallet Service': 'from-violet-500/20 via-purple-500/10 to-transparent',
-  'DevLinks': 'from-cyan-500/20 via-sky-500/10 to-transparent',
-  'Notes': 'from-rose-500/20 via-pink-500/10 to-transparent',
-  'Origin': 'from-indigo-500/20 via-blue-500/10 to-transparent',
+  Quill: 'from-violet-500/20 via-purple-500/10 to-transparent',
+  DevLinks: 'from-cyan-500/20 via-sky-500/10 to-transparent',
+  Notes: 'from-rose-500/20 via-pink-500/10 to-transparent',
+  Origin: 'from-indigo-500/20 via-blue-500/10 to-transparent',
 }
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('all')
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; name: string } | null>(null)
+  const [lightboxImage, setLightboxImage] = useState<{
+    src: string
+    name: string
+  } | null>(null)
 
-  const filtered = activeFilter === 'all'
-    ? projects
-    : projects.filter((p) => p.type === activeFilter)
+  const filtered =
+    activeFilter === 'all'
+      ? projects
+      : projects.filter(p => p.type === activeFilter)
 
   // Close lightbox on Escape key
   useEffect(() => {
@@ -90,7 +97,7 @@ export default function ProjectsSection() {
 
         {/* Filter tabs */}
         <div className="mb-10 flex items-center gap-2">
-          {filters.map((filter) => (
+          {filters.map(filter => (
             <button
               key={filter.value}
               onClick={() => setActiveFilter(filter.value)}
@@ -103,7 +110,7 @@ export default function ProjectsSection() {
               {activeFilter === filter.value && (
                 <motion.span
                   layoutId="activeFilter"
-                  className="absolute inset-0 rounded-full bg-zinc-100 border border-zinc-200"
+                  className="absolute inset-0 rounded-full border border-zinc-200 bg-zinc-100"
                   transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -158,7 +165,7 @@ export default function ProjectsSection() {
                       <div className="bg-grid pointer-events-none absolute inset-0 rounded-t-2xl opacity-30" />
 
                       {/* Status badge */}
-                      <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 px-2.5 py-1 backdrop-blur-sm">
+                      <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 px-2.5 py-1 backdrop-blur-sm">
                         <Circle
                           size={6}
                           className={
@@ -176,7 +183,7 @@ export default function ProjectsSection() {
                     {/* Content */}
                     <div className="flex flex-1 flex-col p-6">
                       <div className="mb-auto">
-                        <h3 className="mb-2 text-lg font-semibold text-zinc-900 group-hover:text-emerald-600 transition-colors">
+                        <h3 className="mb-2 text-lg font-semibold text-zinc-900 transition-colors group-hover:text-emerald-600">
                           {project.abbreviation || project.name}
                         </h3>
                         <p className="text-sm leading-relaxed text-zinc-600">
@@ -186,10 +193,10 @@ export default function ProjectsSection() {
 
                       {/* Tags */}
                       <div className="mt-6 flex flex-wrap gap-2">
-                        {getProjectTags(project).map((tag) => (
+                        {getProjectTags(project).map(tag => (
                           <span
                             key={tag}
-                            className="rounded-full bg-zinc-100 px-3 py-1 font-mono text-xs text-zinc-600 border border-zinc-200"
+                            className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 font-mono text-xs text-zinc-600"
                           >
                             {tag}
                           </span>
@@ -209,7 +216,7 @@ export default function ProjectsSection() {
                             Source
                             <ArrowUpRight
                               size={12}
-                              className="opacity-0 transition-all group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              className="opacity-0 transition-all group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100"
                             />
                           </a>
                         )}
@@ -224,7 +231,7 @@ export default function ProjectsSection() {
                             Live
                             <ArrowUpRight
                               size={12}
-                              className="opacity-0 transition-all group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              className="opacity-0 transition-all group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100"
                             />
                           </a>
                         )}
@@ -260,17 +267,29 @@ export default function ProjectsSection() {
               exit={{ scale: 0.92, opacity: 0, y: 10 }}
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
               className="relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10"
-              onClick={(e) => e.stopPropagation()}
+              onClick={e => e.stopPropagation()}
             >
               {/* Title bar */}
               <div className="flex shrink-0 items-center justify-between bg-zinc-900 px-5 py-3">
-                <span className="text-sm font-medium text-zinc-300">{lightboxImage.name}</span>
+                <span className="text-sm font-medium text-zinc-300">
+                  {lightboxImage.name}
+                </span>
                 <button
                   onClick={() => setLightboxImage(null)}
                   className="rounded-full p-1.5 text-zinc-400 transition-colors hover:bg-zinc-700 hover:text-white"
                   aria-label="Close preview"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
