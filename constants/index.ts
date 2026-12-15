@@ -146,7 +146,7 @@ export const projects: IProject[] = [
     links: {
       github:
         'https://github.com/obiskicancode/Distributed-Notification-System',
-      live: '',
+      live: 'https://dns.obiski.dev/docs',
     },
   },
   {
